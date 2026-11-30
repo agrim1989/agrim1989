@@ -1,187 +1,95 @@
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=Hi%2C+I%27m+Agrim+Sharma;AI+Engineer+%7C+Full-Stack+Developer;Building+Intelligent+Systems" alt="Typing SVG" />
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://linkedin.com/in/agrimsharma"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="mailto:agrim.sharma@example.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="https://github.com/agrim1989"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-</p>
+# Hi there, I'm Agrim Sharma 👋
 
----
+### Lead Python Architect | Solution Architect | Engineering Manager
 
-## 🧠 My Approach
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/agrim-sharma)
+[![Portfolio](https://img.shields.io/badge/Portfolio-111827?style=for-the-badge&logo=githubpages&logoColor=white)](https://agrimsharma.github.io)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:agrim89@gmail.com)
 
-> **"Build systems that think, not just code that runs."**
+*Architecting scalable Python backends, cloud-native microservices, and production Generative AI systems.*
 
-I approach software engineering as **systems design** — where AI/ML models, data pipelines, and user-facing applications converge. My work sits at the intersection of **LLM applications**, **agentic workflows**, and **production-grade full-stack systems**.
-
-### 🎯 Core Philosophy
-
-| Principle | In Practice |
-|-----------|-------------|
-| **Agent-First Architecture** | Design for autonomous agents that plan, execute, and self-correct — not just chat interfaces |
-| **Data-Driven Decisions** | Every feature ships with observability: metrics, evals, and feedback loops |
-| **Type Safety by Default** | TypeScript + Python typing — catch bugs at compile time, not runtime |
-| **Developer Experience Matters** | CLIs, dashboards, and docs that make the right thing the easy thing |
-| **Iterate in Public** | Build → Measure → Learn → Ship, with real users from day one |
+</div>
 
 ---
 
-## 🛠️ Tech Stack
+### 🧑‍💻 About Me
 
-### AI / ML Engineering
-```text
-LLMs:        Claude (Opus/Sonnet), GPT-4o, Llama 3, Mistral
-Frameworks:  LangChain, LlamaIndex, CrewAI, AutoGen, Instructor
-RAG:         Vector DBs (Pinecone, Weaviate, Qdrant), Hybrid Search, Re-ranking
-Evals:       Ragas, LangSmith, Custom LLM-as-Judge pipelines
-Agents:      ReAct, Plan-and-Execute, Multi-agent orchestration
-```
+I am a **Lead Python Architect and Engineering Manager** with **15+ years of experience** designing, modernizing, and scaling enterprise backend platforms[cite: 1]. Currently leading a 10-person engineering team at **Capgemini** (`Surgeryview.ai`), I specialize in decomposing legacy monoliths into event-driven microservices, optimizing high-throughput ML/video pipelines, and shipping production RAG and agentic LLM workflows[cite: 1, 2].
 
-### Full-Stack Development
-```text
-Frontend:    Next.js 15, React 19, TypeScript, Tailwind CSS, shadcn/ui
-Backend:     FastAPI, Django, Node.js, tRPC, GraphQL
-Database:    PostgreSQL, Redis, Supabase, SQLite (local-first)
-DevOps:      Docker, Vercel, GitHub Actions, Terraform (learning)
-Observability: LangSmith, Sentry, PostHog, OpenTelemetry
-```
-
-### Data & ML Ops
-```text
-PyTorch, scikit-learn, pandas, Polars
-MLflow, DVC, Prefect/Airflow
-Feature stores, Model registries, A/B testing
-```
+- 🔭 **Currently architecting:** Distributed Python microservices on AWS, surgical video ML inference pipelines, and MCP-powered developer tooling[cite: 1, 2]
+- 🌱 **Exploring:** Multi-agent LLM orchestration, Model Context Protocol (MCP) integrations, and high-throughput inference optimization[cite: 1]
+- 💬 **Ask me about:** Monolith decomposition, System Design, Python internals (`asyncio`, FastAPI, Django), AWS Serverless, and RAG pipelines[cite: 1]
+- 📍 **Location:** Delhi, India *(Open to Remote / Global opportunities)*[cite: 1]
 
 ---
 
-## 🚀 Featured Projects
+### 🚀 Selected Engineering Impact
 
-### 🤖 AI Agents Job Search Ecosystem
-**`ai-agents-job`** — *Production-grade multi-agent system for job hunting*
-
-A **10-agent orchestration** that automates the entire job search lifecycle:
-- **Orchestrator** → **Job Searcher** (LinkedIn, Indeed, Glassdoor, Wellfound) → **Job Matcher** (fit scoring) → **Resume Analyzer** (ATS optimization) → **Cover Letter Writer** → **Application Tracker** (Kanban) → **Interview Prep** (company-specific) → **Networking Agent** (referral paths) → **Salary Negotiator** (benchmarking + scripts) → **Scheduler** (autonomous daily runs)
-
-**Stack:** Next.js 15, React 19, TypeScript, Tailwind, shadcn/ui, Vitest
-**Dashboard:** Real-time portal reading agent-generated `.job-search/` data
+- **Monolith Decomposition:** Decomposed a **400K-LOC Python monolith** into 12 independently deployable microservices, cutting infrastructure costs by **20%** and boosting release velocity by **25%**[cite: 1].
+- **ML Inference Optimization:** Slashed surgical-video ML processing time from **~40 mins to 6 mins (87% faster)** using PyTorch, ResNet-50 + MSTCN, BentoML, and AWS SageMaker[cite: 1].
+- **Production RAG at Scale:** Delivered a low-latency retrieval platform serving **10K+ daily queries at <2s P99 latency**, cutting support resolution time by **35%**[cite: 1].
+- **Database & Messaging Throughput:** Improved PostgreSQL query performance by **50%** and increased asynchronous Kafka/Celery throughput by **60%** under a zero-message-loss SLA[cite: 1].
+- **Cloud FinOps & Leadership:** Reduced AWS spend by **15%** with zero SLA degradation while mentoring engineering teams of up to **20 engineers**[cite: 1].
 
 ---
 
-### 🧠 Building Agentic RAG with LlamaIndex
-**`Building-Agentic-RAG-with-Llamaindex`** — *Notebook-driven exploration*
+### 🛠️ Tech Stack & Core Competencies
 
-Advanced RAG patterns beyond basic retrieval:
-- **Agentic RAG**: Query planning → Tool use → Self-correction
-- **Multi-hop reasoning**: Decompose → Retrieve → Synthesize
-- **Hybrid search**: Dense + Sparse + Graph retrieval
-- **Evaluation pipeline**: Faithfulness, relevance, context precision
+**Languages & Backend**  
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Celery](https://img.shields.io/badge/Celery-37814A?style=for-the-badge&logo=celery&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
 
----
+**Generative AI & MLOps**  
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Gemini_API-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![MCP](https://img.shields.io/badge/Model_Context_Protocol-000000?style=for-the-badge&logo=anthropic&logoColor=white)
 
-### 🍔 Food POS System
-**`food-pos`** — *TypeScript full-stack POS for restaurants*
+**Cloud, DevOps & Infrastructure**  
+![AWS](https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 
-Modern point-of-sale with real-time kitchen display, inventory sync, and analytics:
-- **Frontend**: Next.js + Tailwind + shadcn/ui (responsive, works on tablets)
-- **Backend**: tRPC + Prisma + PostgreSQL (end-to-end type safety)
-- **Real-time**: WebSocket kitchen tickets, live order updates
-- **Offline-first**: Service worker + IndexedDB for network resilience
-
----
-
-### 🔄 Git-Jira Integration
-**`git-jira-integration`** — *Developer productivity automation*
-
-CLI tool bridging Git workflows with Jira:
-- Auto-transition tickets on branch/PR events
-- Smart commit message parsing → Jira worklog
-- Bulk operations for sprint planning
-- **Stack:** Python, Click, Jira REST API, GitHub CLI
-
----
-
-### 📊 Generative AI Experiments
-**`Generative-AI`** — *Research playground*
-
-Curated notebooks exploring:
-- Fine-tuning Llama 3 on domain data (QLoRA/LoRA)
-- Diffusion models for synthetic data generation
-- Multi-modal RAG (text + images + tables)
-- Prompt optimization with DSPy
-- Local LLM serving (Ollama, vLLM, TGI)
+**Data, Messaging & Media**  
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
 
 ---
 
-## 📈 What I'm Building Now
+### 🏗️ Featured Architecture & Engineering Work
 
-- [ ] **Agent Evaluation Framework** — Standardized benchmarks for multi-agent systems
-- [ ] **Local-First AI Stack** — On-device LLM + RAG + tool use, zero cloud dependency
-- [ ] **AI-Native IDE Extensions** — Context-aware code generation beyond autocomplete
-- [ ] **Open Source Agent Templates** — Production-ready starters for common patterns
-
----
-
-## 🤝 Collaboration Style
-
-```yaml
-communication:
-  - Async-first, detailed written context
-  - RFCs for architectural decisions
-  - Pair programming for complex domains
-  - Blameless postmortems
-
-code_review:
-  - Focus: correctness → clarity → performance
-  - Type signatures as contracts
-  - Tests as documentation
-  - Small, reviewable PRs (<400 lines)
-
-process:
-  - Trunk-based development
-  - Feature flags over long-lived branches
-  - Deploy on merge to main
-  - Observability before launch
-```
+| Project / System | Architecture & Highlights | Stack |
+| :--- | :--- | :--- |
+| **SurgeryView.ai** | End-to-end surgical video ML & editing pipeline. Cut 2GB video segmentation from 2 hrs to 30 mins (75% faster) via FFmpeg stream-copy smart-cuts and multipart S3 concurrency. | `Python` `PyTorch` `BentoML` `SageMaker` `Fargate` `FFmpeg` |
+| **Git-Jira MCP Server** | Custom Model Context Protocol server enabling Claude & Cursor AI to query tickets, link Jira issues to PRs, and update sprint boards directly from the IDE. | `Python` `MCP` `AWS Lambda` `API Gateway` `GitHub & Jira APIs` |
+| **Multimodal Video Chatbot** | Event-driven RAG assistant indexing video transcripts into FAISS vector stores on S3 upload, cutting content-search time by 70%. | `Python` `LangChain` `FAISS` `AWS Lambda` `S3` |
+| **NL-to-SQL BI Assistant** | Conversational analytics engine translating natural language into SQL queries, cutting data-retrieval cycles from minutes to <5 seconds. | `Python` `LangChain` `PostgreSQL` |
 
 ---
 
-## 📚 Currently Learning
+### 📊 GitHub Analytics
 
-- **Rust** — For high-performance agent runtimes
-- **Formal Verification** — TLA+ for distributed agent protocols
-- **Compiler Internals** — MLIR, TVM for model optimization
-- **Human-Computer Interaction** — Designing for AI-native interfaces
+<div align="center">
+  <img height="165em" src="https://github-readme-stats.vercel.app/api?username=agrim1989&show_icons=true&theme=tokyonight&hide_border=true" />
+  <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=agrim1989&layout=compact&theme=tokyonight&hide_border=true" />
+</div>
 
----
-
-## 🎓 Background
-
-- **Education**: [Your Degree] in [Field] — [University]
-- **Experience**: [Years] building ML systems at [Companies]
-- **Papers/Talks**: [Links if any]
-
----
-
-## 💬 Let's Connect
-
-- **Open to**: Collaborating on agent frameworks, RAG systems, developer tools
-- **Mentoring**: Junior engineers breaking into AI/ML engineering
-- **Speaking**: Technical talks on agent architectures, eval-driven development
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=agrim1989&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=agrim1989&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=agrim1989&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
-</p>
-
----
-
-<p align="center">
-  <sub>Built with <a href="https://github.com/agrim1989/ai-agents-job">AI Agents</a> • Last updated: 2026-11-30</sub>
-</p>
+<div align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=agrim1989&theme=tokyonight&hide_border=true" />
+</div>
