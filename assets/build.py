@@ -1,6 +1,7 @@
 """Generate the profile graphics.
 
 Run: uv run --no-project --with fonttools python assets/build.py
+GitHub caches images for a few minutes; rename a file to show a change at once.
 Text is drawn as outlines, so it looks the same on every device.
 """
 from html import escape
@@ -72,13 +73,13 @@ def branches(c, x0, split, x1, mid, gap):
 def hero(theme, c):
     title = "Agrim Sharma, Lead Python Architect and Engineering Manager"
     lines, css = branches(c, 0, 250, 840, 268, 12)
-    save("hero", theme, 840, 364, title, [
+    save("intro", theme, 840, 364, title, [
         SERIF.draw(-3, 92, "Agrim Sharma", 104, c["ink"], -1.5),
         SANS.draw(1, 142, "Lead Python Architect & Engineering Manager", 21, c["soft"]),
         *lines, SANS.draw(0, 250, "One monolith", 15, c["soft"]),
         SANS.draw(0, 296, "becomes twelve services", 15, c["soft"])], css)
     lines, css = branches(c, 0, 110, 400, 272, 12)
-    save("hero-mobile", theme, 400, 372, title, [
+    save("intro-mobile", theme, 400, 372, title, [
         SERIF.draw(-2, 62, "Agrim Sharma", 72, c["ink"], -1),
         SANS.draw(0, 104, "Lead Python Architect", 21, c["soft"]), SANS.draw(0, 132, "& Engineering Manager", 21, c["soft"]),
         *lines, SANS.draw(0, 254, "One monolith", 15, c["soft"]),
@@ -126,11 +127,11 @@ def projects(theme, c):
         def arrow(x, y):
             return [f'<path d="M{x} {y}l13-13m-11 0h11v11" stroke="{c["accent"]}" stroke-width="1.8"/>'] if linked else []
 
-        save(f"project-{name}", theme, 840, 96, title, [
+        save(f"index-{name}", theme, 840, 96, title, [
             rule(0, .5, 840, c["line"]), SERIF.draw(0, 57, title, 32, c["ink"]),
             *[SANS.draw(316, 43 + i * 24, line, 16, c["soft"]) for i, line in enumerate(lines)],
             SANS.draw(804, 43, stack, 15, c["soft"], 0, "end"), *arrow(826, 45)])
-        save(f"project-{name}-mobile", theme, 400, 148, title, [
+        save(f"index-{name}-mobile", theme, 400, 148, title, [
             rule(0, .5, 400, c["line"]), SERIF.draw(0, 45, title, 32, c["ink"]), *arrow(384, 42),
             *[SANS.draw(0, 74 + i * 24, line, 17, c["soft"]) for i, line in enumerate(lines)],
             SANS.draw(0, 127, stack, 15, c["accent"])])
