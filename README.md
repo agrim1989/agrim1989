@@ -9,12 +9,8 @@
 
 <!-- Social & Action Badges -->
 <p align="center">
-  <a href="https://www.linkedin.com/in/agrim-sharma/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://agrim1989.github.io/resume/">
-    <img src="https://img.shields.io/badge/Portfolio-1A1B27?style=for-the-badge&logo=googlechrome&logoColor=7AA2F7" alt="Portfolio" />
-  </a>
+  <a href="https://www.linkedin.com/in/agrim-sharma/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://throbbing-credit-a04f.agrim89.workers.dev/"><img src="https://img.shields.io/badge/Portfolio-1A1B27?style=for-the-badge&logo=googlechrome&logoColor=7AA2F7" alt="Portfolio" /></a>
   <img src="https://komarev.com/ghpvc/?username=agrim1989&label=Profile%20Views&color=7AA2F7&style=for-the-badge" alt="Profile Views" />
 </p>
 
