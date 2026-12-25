@@ -1,130 +1,142 @@
-"""Generate the profile graphics: python3 assets/build.py"""
+"""Generate the profile graphics.
+
+Run: uv run --no-project --with fonttools python assets/build.py
+Text is drawn as outlines, so it looks the same on every device.
+"""
 from html import escape
 from pathlib import Path
 
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
 OUT = Path(__file__).parent
-SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+# The background matches GitHub's page, so text stays readable if an app shows the wrong theme.
 THEMES = {
-    "light": dict(panel="#f2f6fb", line="#d3deea", ink="#10233a", soft="#4c6078", blue="#306998", yellow="#ffd43b", track="#d9e4ef"),
-    "dark": dict(panel="#111c2b", line="#26384f", ink="#eef4fb", soft="#a3b5ca", blue="#5b9bd5", yellow="#ffd43b", track="#22334a"),
+    "light": dict(bg="#ffffff", ink="#1b2430", soft="#5a6675", line="#d5dbe2", accent="#2f6690"),
+    "dark": dict(bg="#0d1117", ink="#eef2f6", soft="#9aa7b5", line="#2b343f", accent="#8dbbe0"),
 }
 
 
-def text(x, y, value, size, fill, weight=400, font=SANS, anchor="start"):
-    return (f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" font-weight="{weight}" '
-            f'fill="{fill}" text-anchor="{anchor}">{escape(value)}</text>')
+class Font:
+    def __init__(self, name):
+        self.font = TTFont(OUT / "fonts" / name)
+        self.glyphs, self.cmap = self.font.getGlyphSet(), self.font.getBestCmap()
+        self.upm = self.font["head"].unitsPerEm
+
+    def width(self, value, size, track=0):
+        return sum(self.glyphs[self.cmap[ord(ch)]].width * size / self.upm + track for ch in value) - track
+
+    def draw(self, x, y, value, size, fill, track=0, anchor="start"):
+        if anchor == "end":
+            x -= self.width(value, size, track)
+        scale, pen = size / self.upm, SVGPathPen(self.glyphs, ntos=lambda n: f"{n:.1f}".rstrip("0").rstrip("."))
+        for ch in value:
+            glyph = self.glyphs[self.cmap[ord(ch)]]
+            glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x, y)))
+            x += glyph.width * scale + track
+        return f'<path fill="{fill}" d="{pen.getCommands()}"/>'
 
 
-def rect(x, y, w, h, fill, r=12, extra=""):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" {extra}/>'
+SERIF, SANS = Font("CrimsonPro-Regular.ttf"), Font("InstrumentSans-Regular.ttf")
 
 
-# Hero and impact heights include 16px of empty space below, because GitHub adds no margin there.
+def rule(x1, y, x2, color):
+    return f'<path d="M{x1} {y}H{x2}" stroke="{color}"/>'
+
+
 def save(name, theme, w, h, title, body, style=""):
     (OUT / f"{name}-{theme}.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
-        f"<title>{escape(title)}</title>{f'<style>{style}</style>' if style else ''}{''.join(body)}</svg>\n",
-        encoding="utf8")
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img">'
+        f"<title>{escape(title)}</title>{f'<style>{style}</style>' if style else ''}"
+        f'<rect width="{w}" height="{h}" fill="{THEMES[theme]["bg"]}"/>{"".join(body)}</svg>\n', encoding="utf8")
 
 
-def services(c, x, y, size, gap):
-    """One block that separates into 12 services, once, when the page loads."""
-    out, css = [], []
+def branches(c, x0, split, x1, mid, gap):
+    """One line that becomes twelve: a monolith split into services."""
+    out = []
     for i in range(12):
-        col, row = i % 4, i // 4
-        dx, dy = (1.5 - col) * gap, (1 - row) * gap
-        fill = c["yellow"] if i == 6 else c["blue"]
-        out.append(rect(x + col * (size + gap), y + row * (size + gap), size, size, fill, 6, f'class="s s{i}"'))
-        css.append(f"@keyframes k{i}{{from{{transform:translate({dx}px,{dy}px)}}}}.s{i}{{animation-name:k{i}}}")
-    css.append(".s{animation-duration:1.1s;animation-delay:.5s;animation-fill-mode:backwards;"
-               "animation-timing-function:cubic-bezier(.2,.8,.2,1)}"
-               "@media(prefers-reduced-motion:reduce){.s{animation:none}}")
-    return out, "".join(css)
+        y = mid + (i - 5.5) * gap
+        color, width = (c["accent"], 1.8) if i == 3 else (c["soft"], 1)
+        bend = split + (x1 - split) * .5
+        out.append(f'<path class="b" pathLength="1" d="M{split} {mid}C{bend} {mid} {bend} {y} {x1 - 8} {y}" stroke="{color}" stroke-width="{width}"/>'
+                   f'<circle class="d" cx="{x1 - 5}" cy="{y}" r="{3.2 if i == 3 else 2.2}" fill="{color}"/>')
+    out.append(f'<path d="M{x0} {mid}H{split}" stroke="{c["ink"]}" stroke-width="2.4"/>')
+    css = ("@keyframes draw{from{stroke-dashoffset:1}}@keyframes show{from{opacity:0}}"
+           ".b{stroke-dasharray:1;animation:draw 1.6s .3s cubic-bezier(.4,0,.2,1) backwards}"
+           ".d{animation:show .5s 1.7s backwards}"
+           "@media(prefers-reduced-motion:reduce){.b,.d{animation:none}}")
+    return out, css
 
 
 def hero(theme, c):
     title = "Agrim Sharma, Lead Python Architect and Engineering Manager"
-    tiles, css = services(c, 584, 58, 46, 12)
-    save("hero", theme, 840, 296, title, [
-        rect(.5, .5, 839, 279, c["panel"], 16, f'stroke="{c["line"]}"'),
-        text(40, 104, "Agrim Sharma", 54, c["ink"], 700),
-        text(40, 146, "Lead Python Architect & Engineering Manager", 22, c["ink"], 600),
-        text(40, 184, "Python backends, AWS microservices and", 18, c["soft"]),
-        text(40, 210, "production generative AI. 15+ years.", 18, c["soft"]),
-        *tiles, text(697, 252, "1 monolith to 12 services", 14, c["soft"], 400, MONO, "middle")], css)
-    tiles, css = services(c, 32, 218, 40, 10)
-    save("hero-mobile", theme, 400, 428, title, [
-        rect(.5, .5, 399, 411, c["panel"], 16, f'stroke="{c["line"]}"'),
-        text(30, 72, "Agrim Sharma", 46, c["ink"], 700),
-        text(30, 110, "Lead Python Architect", 22, c["ink"], 600),
-        text(30, 138, "& Engineering Manager", 22, c["ink"], 600),
-        text(30, 174, "Python, AWS and generative AI", 18, c["soft"]),
-        *tiles, text(30, 388, "1 monolith to 12 services", 15, c["soft"], 400, MONO)], css)
+    lines, css = branches(c, 0, 250, 840, 268, 12)
+    save("hero", theme, 840, 364, title, [
+        SERIF.draw(-3, 92, "Agrim Sharma", 104, c["ink"], -1.5),
+        SANS.draw(1, 142, "Lead Python Architect & Engineering Manager", 21, c["soft"]),
+        *lines, SANS.draw(0, 250, "One monolith", 15, c["soft"]),
+        SANS.draw(0, 296, "becomes twelve services", 15, c["soft"])], css)
+    lines, css = branches(c, 0, 110, 400, 272, 12)
+    save("hero-mobile", theme, 400, 372, title, [
+        SERIF.draw(-2, 62, "Agrim Sharma", 72, c["ink"], -1),
+        SANS.draw(0, 104, "Lead Python Architect", 21, c["soft"]), SANS.draw(0, 132, "& Engineering Manager", 21, c["soft"]),
+        *lines, SANS.draw(0, 254, "One monolith", 15, c["soft"]),
+        SANS.draw(0, 300, "twelve services", 15, c["soft"])], css)
 
 
-METRICS = [("12", "services from a 400K-line", "monolith, 20% lower cost"), ("10K+", "RAG queries a day,", "under 2s at P99"),
-           ("60%", "more Kafka and Celery", "throughput, zero loss"), ("50%", "faster PostgreSQL", "queries")]
+RESULTS = [("12", "services from a", "400K-line monolith"), ("10K+", "RAG queries a day,", "under 2s at P99"),
+           ("60%", "more Kafka and", "Celery throughput"), ("50%", "faster PostgreSQL", "queries")]
 
 
-def impact(theme, c):
-    border = f'stroke="{c["line"]}"'
+def results(theme, c):
+    def lead(size, y, track, arrow):
+        """Before and after times with an arrow between them."""
+        before, gap = "~40 min", size * .25
+        x = SERIF.width(before, size, track) + gap
+        mid = y - size * .29
+        return [SERIF.draw(-1, y, before, size, c["soft"], track),
+                f'<path d="M{x:.1f} {mid:.1f}h{arrow}m-10-9l10 9-10 9" stroke="{c["accent"]}" stroke-width="2"/>',
+                SERIF.draw(x + arrow + gap, y, "6 min", size, c["ink"], track)]
+
     title = "Selected results"
-
-    def speed(x, y, w, h):
-        bar = w - 56
-        return [rect(x, y, w, h, c["panel"], 14, border),
-                text(x + 28, y + 76, "85% faster", 46, c["ink"], 700),
-                text(x + 28, y + 108, "surgical video ML processing", 18, c["soft"]),
-                text(x + 28, y + 164, "Before: about 40 min", 16, c["soft"]), rect(x + 28, y + 176, bar, 20, c["track"], 5),
-                text(x + 28, y + 232, "After: 6 min", 16, c["ink"], 600), rect(x + 28, y + 244, round(bar * 6 / 40), 20, c["yellow"], 5)]
-
-    def tile(x, y, w, h, m):
-        return [rect(x, y, w, h, c["panel"], 14, border), text(x + 22, y + 56, m[0], 38, c["blue"], 700),
-                text(x + 22, y + 88, m[1], 15, c["soft"]), text(x + 22, y + 109, m[2], 15, c["soft"])]
-
-    body = speed(.5, .5, 351, 299)
-    for i, m in enumerate(METRICS):
-        body += tile(363.5 + (i % 2) * 244, .5 + (i // 2) * 156, 232, 143, m)
-    save("impact", theme, 840, 316, title, body)
-    body = speed(.5, .5, 399, 289)
-    for i, m in enumerate(METRICS):
-        y = 301.5 + i * 96
-        body += [rect(.5, y, 399, 84, c["panel"], 14, border), text(24, y + 54, m[0], 36, c["blue"], 700),
-                 text(136, y + 37, m[1], 17, c["soft"]), text(136, y + 60, m[2], 17, c["soft"])]
-    save("impact-mobile", theme, 400, 690, title, body)
+    body = lead(80, 78, -1, 52) + [SANS.draw(840, 52, "Surgical video ML", 17, c["soft"], 0, "end"),
+                        SANS.draw(840, 76, "processing, 85% faster", 17, c["soft"], 0, "end"), rule(0, 116.5, 840, c["line"])]
+    for i, (big, a, b) in enumerate(RESULTS):
+        x = i * 218
+        body += [SERIF.draw(x - 1, 178, big, 52, c["ink"], -.5), SANS.draw(x, 208, a, 16, c["soft"]), SANS.draw(x, 230, b, 16, c["soft"])]
+    save("results", theme, 840, 256, title, body)
+    small = lead(54, 56, -.5, 36) + [SANS.draw(0, 90, "Surgical video ML processing, 85% faster", 17, c["soft"]), rule(0, 116.5, 400, c["line"])]
+    for i, (big, a, b) in enumerate(RESULTS):
+        x, y = (i % 2) * 208, 176 + (i // 2) * 122
+        small += [SERIF.draw(x - 1, y, big, 52, c["ink"], -.5), SANS.draw(x, y + 30, a, 17, c["soft"]), SANS.draw(x, y + 53, b, 17, c["soft"])]
+    save("results-mobile", theme, 400, 376, title, small)
 
 
 PROJECTS = [
-    ("git-jira", "Git-Jira Integration", ["MCP servers that let AI assistants manage", "Jira issues and open GitHub pull requests."], "Python / FastAPI / MCP", ""),
-    ("food-pos", "Food POS", ["Point-of-sale app with audit logging,", "one-call rollback and branch-level access."], "FastAPI / MongoDB / React", ""),
-    ("genai-course", "GenAI From Scratch", ["Free interactive course: 51 lessons,", "255 questions and 12 projects."], "LLMs / RAG / Agents / MCP", ""),
-    ("sdlc", "Autonomous SDLC Platform", ["AI agents that take a Jira ticket", "through to a reviewed pull request."], "LangGraph / FastAPI / Next.js", "Private"),
+    ("git-jira", "Git-Jira Integration", ["MCP servers that let AI assistants manage", "Jira issues and open GitHub pull requests"], "FastAPI, MCP", True),
+    ("food-pos", "Food POS", ["Point of sale with audit logging, one-call", "rollback and branch-level access"], "FastAPI, React", True),
+    ("genai-course", "GenAI From Scratch", ["A free interactive course: 51 lessons,", "255 questions and 12 projects"], "LLMs, RAG, agents", True),
+    ("sdlc", "Autonomous SDLC", ["AI agents that take a Jira ticket through", "to a reviewed pull request"], "LangGraph, private", False),
 ]
 
 
 def projects(theme, c):
-    for name, title, lines, stack, tag in PROJECTS:
-        body = [rect(.5, .5, 409, 169, c["panel"], 14, f'stroke="{c["line"]}"'), text(24, 46, title, 21, c["ink"], 700),
-                *[text(24, 78 + i * 23, line, 16, c["soft"]) for i, line in enumerate(lines)],
-                text(24, 144, stack, 14, c["blue"], 600, MONO)]
-        if tag:
-            body.append(text(386, 144, tag, 14, c["soft"], 400, SANS, "end"))
-        else:
-            body.append(f'<path d="M372 46l12-12M374 34h10v10" fill="none" stroke="{c["blue"]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-        save(f"project-{name}", theme, 410, 170, title, body)
+    for name, title, lines, stack, linked in PROJECTS:
+        def arrow(x, y):
+            return [f'<path d="M{x} {y}l13-13m-11 0h11v11" stroke="{c["accent"]}" stroke-width="1.8"/>'] if linked else []
 
-
-def buttons():
-    for name, label, fill, ink in (("portfolio", "View portfolio", "#ffd43b", "#10233a"), ("linkedin", "LinkedIn", "#306998", "#ffffff")):
-        w = 160 if name == "portfolio" else 120
-        (OUT / f"button-{name}.svg").write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="42" viewBox="0 0 {w} 42" role="img"><title>{label}</title>'
-            + rect(0, 0, w, 42, fill, 10) + text(w / 2, 27, label, 16, ink, 600, SANS, "middle") + "</svg>\n", encoding="utf8")
+        save(f"project-{name}", theme, 840, 96, title, [
+            rule(0, .5, 840, c["line"]), SERIF.draw(0, 57, title, 32, c["ink"]),
+            *[SANS.draw(316, 43 + i * 24, line, 16, c["soft"]) for i, line in enumerate(lines)],
+            SANS.draw(804, 43, stack, 15, c["soft"], 0, "end"), *arrow(826, 45)])
+        save(f"project-{name}-mobile", theme, 400, 148, title, [
+            rule(0, .5, 400, c["line"]), SERIF.draw(0, 45, title, 32, c["ink"]), *arrow(384, 42),
+            *[SANS.draw(0, 74 + i * 24, line, 17, c["soft"]) for i, line in enumerate(lines)],
+            SANS.draw(0, 127, stack, 15, c["accent"])])
 
 
 for theme, colors in THEMES.items():
     hero(theme, colors)
-    impact(theme, colors)
+    results(theme, colors)
     projects(theme, colors)
-buttons()
