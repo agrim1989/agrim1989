@@ -9,14 +9,11 @@
 
 <!-- Social & Action Badges -->
 <p align="center">
-  <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_HANDLE">
+  <a href="https://www.linkedin.com/in/agrim-sharma/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
-  <a href="https://YOUR_PORTFOLIO_URL">
+  <a href="https://agrim1989.github.io/resume/">
     <img src="https://img.shields.io/badge/Portfolio-1A1B27?style=for-the-badge&logo=googlechrome&logoColor=7AA2F7" alt="Portfolio" />
-  </a>
-  <a href="mailto:YOUR_EMAIL@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
   <img src="https://komarev.com/ghpvc/?username=agrim1989&label=Profile%20Views&color=7AA2F7&style=for-the-badge" alt="Profile Views" />
 </p>
@@ -94,12 +91,18 @@ I am a **Lead Python Architect and Engineering Manager** with **15+ years of exp
 
 ---
 
-### 🏗️ Featured Architecture & Engineering Work
+### 🏗️ Featured Projects
 
-| Project / System | Architecture & Highlights | Stack |
+| Project | Highlights | Stack |
+| :--- | :--- | :--- |
+| **[Git-Jira Integration](https://github.com/agrim1989/git-jira-integration)** | Custom MCP servers that let AI assistants search, create, update, and comment on Jira issues and open GitHub pull requests, plus a FastAPI service that drafts ticket solutions and code with an LLM. | `Python` `FastAPI` `MCP` `Groq` `Jira & GitHub APIs` |
+| **[Food POS](https://github.com/agrim1989/food-pos)** | Full-stack point-of-sale app with audit logging, a grouped activity feed, one-call rollback of changes, and branch-level access control. | `FastAPI` `MongoDB` `React` `TypeScript` `Docker` |
+
+### 💼 Professional Work
+
+| System | Architecture & Highlights | Stack |
 | :--- | :--- | :--- |
 | **SurgeryView.ai** | End-to-end surgical video ML & editing pipeline. Cut 2GB video segmentation from 2 hrs to 30 mins (**75% faster**) via FFmpeg stream-copy smart-cuts and multipart S3 concurrency. | `Python` `PyTorch` `BentoML` `SageMaker` `Fargate` `FFmpeg` |
-| **Git-Jira MCP Server** | Custom Model Context Protocol server enabling Claude & Cursor AI to query tickets, link Jira issues to PRs, and update sprint boards directly from the IDE. | `Python` `MCP` `AWS Lambda` `API Gateway` `GitHub & Jira APIs` |
 | **Multimodal Video Chatbot** | Event-driven RAG assistant indexing video transcripts into FAISS vector stores on S3 upload, cutting content-search time by **70%**. | `Python` `LangChain` `FAISS` `AWS Lambda` `S3` |
 | **NL-to-SQL BI Assistant** | Conversational analytics engine translating natural language into SQL queries, cutting data-retrieval cycles from minutes to **<5 seconds**. | `Python` `LangChain` `PostgreSQL` |
 
