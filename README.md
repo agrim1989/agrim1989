@@ -34,7 +34,7 @@ I am a **Lead Python Architect and Engineering Manager** with **15+ years of exp
 | Focus Area | Measurable Outcome |
 | :--- | :--- |
 | **Monolith Decomposition** | Decomposed a 400K-LOC Python monolith into 12 independently deployable microservices — **20% lower infra cost**, **25% faster release velocity**. |
-| **ML Inference Optimization** | Slashed surgical-video ML processing from **~40 mins to 6 mins (87% faster)** using PyTorch, ResNet-50 + MSTCN, BentoML, and AWS SageMaker. |
+| **ML Inference Optimization** | Slashed surgical-video ML processing from **~40 mins to 6 mins (85% faster)** using PyTorch, ResNet-50 + MSTCN, BentoML, and AWS SageMaker. |
 | **Production RAG at Scale** | Delivered a low-latency retrieval platform serving **10K+ daily queries at <2s P99 latency**, cutting support resolution time by **35%**. |
 | **Data & Async Throughput** | Improved PostgreSQL query performance by **50%** and boosted asynchronous Kafka/Celery throughput by **60%** under a zero-message-loss SLA. |
 | **Cloud FinOps & Leadership** | Reduced AWS spend by **15%** with zero SLA degradation while mentoring engineering teams of up to **20 engineers**. |
@@ -107,7 +107,6 @@ I am a **Lead Python Architect and Engineering Manager** with **15+ years of exp
 ### 📊 GitHub Analytics
 
 <div align="center">
-  <img height="165em" src="https://github-readme-stats.vercel.app/api?username=agrim1989&show_icons=true&theme=tokyonight&hide_border=true" alt="Agrim's GitHub Stats" />
   <img height="165em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=agrim1989&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
 </div>
 
