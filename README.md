@@ -1,9 +1,11 @@
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <img src="assets/hero-light.svg" width="100%" alt="Agrim Sharma. Lead Python Architect and Engineering Manager. Python backends, AWS microservices and production generative AI. 15+ years.">
 </picture>
+</p>
 
 <p>
   <a href="https://throbbing-credit-a04f.agrim89.workers.dev/"><img src="assets/button-portfolio.svg" height="42" alt="View portfolio"></a>
@@ -16,12 +18,14 @@ Based in Delhi, India. Open to remote and global Architect and Engineering Manag
 
 ## Results
 
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/impact-mobile-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/impact-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
   <img src="assets/impact-light.svg" width="100%" alt="Surgical video ML processing 85% faster, from about 40 minutes to 6. A 400K-line monolith split into 12 services at 20% lower cost. 10K+ RAG queries a day under 2 seconds at P99. 60% more Kafka and Celery throughput with no lost messages. 50% faster PostgreSQL queries.">
 </picture>
+</p>
 
 Also: 25% faster releases after the monolith split, 35% quicker support resolution with RAG, 15% lower AWS spend, and up to 20 engineers mentored.
 
