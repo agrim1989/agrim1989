@@ -20,6 +20,7 @@ def rect(x, y, w, h, fill, r=12, extra=""):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" {extra}/>'
 
 
+# Hero and impact heights include 16px of empty space below, because GitHub adds no margin there.
 def save(name, theme, w, h, title, body, style=""):
     (OUT / f"{name}-{theme}.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
@@ -45,7 +46,7 @@ def services(c, x, y, size, gap):
 def hero(theme, c):
     title = "Agrim Sharma, Lead Python Architect and Engineering Manager"
     tiles, css = services(c, 584, 58, 46, 12)
-    save("hero", theme, 840, 280, title, [
+    save("hero", theme, 840, 296, title, [
         rect(.5, .5, 839, 279, c["panel"], 16, f'stroke="{c["line"]}"'),
         text(40, 104, "Agrim Sharma", 54, c["ink"], 700),
         text(40, 146, "Lead Python Architect & Engineering Manager", 22, c["ink"], 600),
@@ -53,7 +54,7 @@ def hero(theme, c):
         text(40, 210, "production generative AI. 15+ years.", 18, c["soft"]),
         *tiles, text(697, 252, "1 monolith to 12 services", 14, c["soft"], 400, MONO, "middle")], css)
     tiles, css = services(c, 32, 218, 40, 10)
-    save("hero-mobile", theme, 400, 412, title, [
+    save("hero-mobile", theme, 400, 428, title, [
         rect(.5, .5, 399, 411, c["panel"], 16, f'stroke="{c["line"]}"'),
         text(30, 72, "Agrim Sharma", 46, c["ink"], 700),
         text(30, 110, "Lead Python Architect", 22, c["ink"], 600),
@@ -85,13 +86,13 @@ def impact(theme, c):
     body = speed(.5, .5, 351, 299)
     for i, m in enumerate(METRICS):
         body += tile(363.5 + (i % 2) * 244, .5 + (i // 2) * 156, 232, 143, m)
-    save("impact", theme, 840, 300, title, body)
+    save("impact", theme, 840, 316, title, body)
     body = speed(.5, .5, 399, 289)
     for i, m in enumerate(METRICS):
         y = 301.5 + i * 96
         body += [rect(.5, y, 399, 84, c["panel"], 14, border), text(24, y + 54, m[0], 36, c["blue"], 700),
                  text(136, y + 37, m[1], 17, c["soft"]), text(136, y + 60, m[2], 17, c["soft"])]
-    save("impact-mobile", theme, 400, 674, title, body)
+    save("impact-mobile", theme, 400, 690, title, body)
 
 
 PROJECTS = [
